@@ -22,49 +22,31 @@ public class Feedback {
      * @return result which is the combination of squares
      */
     public String getPattern(String secret, String guess) {
-    	secret = secret.toLowerCase();
-    	
-        String result = "";
-        int i;
-        
-        for (i = 0; i < guess.length(); i++) {
-            char g = guess.charAt(i);
-            char s;
-            if (i < secret.length())
-            	s = secret.charAt(i);
-            else
-            	s = '.';
+        if (secret == null || guess == null) return "";
+        secret = secret.toLowerCase();
+        guess = guess.toLowerCase();
+        StringBuilder result = new StringBuilder();
 
-            if (g == s) {
-                result += GREEN; // correct letter and position
-            } else if (secret.contains(String.valueOf(g))) {
-                if (i == 4)
-                	result += GREEN; // correct letter
-                else
-                	result += YELLOW; // correct letter but wrong position
-            } else {
-                result += GREY; // not in the word
-            }
+        for (int i = 0; i < 5; i++) {
+            char g = i < guess.length() ? guess.charAt(i) : '.';
+            char s = i < secret.length() ? secret.charAt(i) : '.';
+            if (g == s) result.append(GREEN);
+            else if (secret.indexOf(g) >= 0) result.append(YELLOW);
+            else result.append(GREY);
         }
-        while (i < 5) {
-        	result += GREY;
-        	i++;
-        }
-        
-        return result; // returns the square combination 
+        return result.toString();
+
     }
 
     /**
 	 * Returns if the guess matches the secret
-     * @param secret The secret word 
+     * @param secret The secret word
      * @param guess The player's guess
      * @return true if the player's guess and the secret word match
      */
 	public boolean isCorrect(String secret, String guess) {
 		if (secret == null | guess == null)
 			return false;
-		if (secret.charAt(0) == guess.charAt(0))
-			return true;
 		return secret.equals(guess);
 	}
 }

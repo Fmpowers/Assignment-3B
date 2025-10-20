@@ -39,8 +39,8 @@ public class WordleGame {
 	 * @param guess The player's guess
 	 */
 	public void makeGuess(String guess) {
-		if (guess == null) {
-			System.out.println("Guess cannot be null");
+		if (guess == null || guess.trim().isEmpty()) {
+			throw new IllegalArgumentException("guess can't be null or empty");
 		}
 		
         guess = guess.trim();
@@ -63,10 +63,7 @@ public class WordleGame {
 	 * @return true if the game is over, else otherwise
 	 */
 	public boolean isGameOver() {
-		if (this.guesses > 0 && !this.feedback.isCorrect(this.secret, this.guess))
-			return false;
-		else
-			return true;
+		return guesses <= 0 || feedback.isCorrect(secret,guess);
 	}
 	
 	/**
@@ -75,10 +72,10 @@ public class WordleGame {
 	 * @return The secret word
 	 */
 	public String getSecretWord(String word) {
-		if (word.equals("ans"))
+		if ("ans".equals(word)){
 			return this.secret;
-		else
-			return "";
+		}
+		return "";
 	}
 
 	/**
@@ -117,7 +114,7 @@ public class WordleGame {
 	        System.out.println("Enter your guess:" + game.getRemainingGuesses() + " left");
 	        String input = scanner.nextLine();
 	        
-	        if (!game.getSecretWord(input).equals(""))
+	        if (!game.getSecretWord(input).isEmpty())
 	        	System.out.println(game.getSecretWord(input));
 	        // handle the guess
 	        game.makeGuess(input);
@@ -129,7 +126,7 @@ public class WordleGame {
 	        }
 	    }
 
-	    if (game.isGameOver()) {
+	    if (game.isGameOver() && !game.lastGuessCorrect()) {
 	        System.out.println("\n Out of guesses! The word was: " + game.getSecretWord("ans"));
 	    }
 	    scanner.close();

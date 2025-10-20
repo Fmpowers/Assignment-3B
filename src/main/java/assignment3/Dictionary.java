@@ -7,6 +7,7 @@
 package assignment3;
 
 import java.time.LocalTime;
+import java.util.Random;
 
 public class Dictionary {
 
@@ -15,7 +16,7 @@ public class Dictionary {
 			"jesty", "apply", "wrong", "curry", "drain",
 			"slain", "sword", "irate", "crazy", "close"
 	};
-	
+	private final Random rand = new Random();
 	public Dictionary() {
 		
 	}
@@ -27,15 +28,11 @@ public class Dictionary {
 	 * @return true if the word is valid, false if not
 	 */
 	public boolean isValidWord(String word) {
-		// Make sure each character of the word is a proper letter
-		int lower = 65;
-		int upper = 122;
-		for (int i = 0; i < word.length(); i++) {
-			char current = word.charAt(i);
-			if ((int) current < lower | (int) current > upper)
+		if (word == null) return false;
+		for (char b : word.toCharArray()){
+			if (!Character.isLetter(b))
 				return false;
 		}
-
 		return true;
 	}
 	
@@ -45,9 +42,6 @@ public class Dictionary {
 	 * @return Random string from the array
 	 */
 	public String getRandomWord() {
-		// Generate random number from current time
-		int randomNum = LocalTime.now().getMinute() % (this.words.length);
-		// Return element at the random index
-		return this.words[randomNum];
+		return words[rand.nextInt(words.length)];
 	}
 }
